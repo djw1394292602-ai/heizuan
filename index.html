@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#ece5d8">
+<title>黑钻私享会 · 请柬</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe9df;      /* 墙面暖象牙 */
+  --paper-2:#e2d9c8;
+  --card:#faf6ee;       /* 卡纸 */
+  --env:#f1e9da;        /* 信封 */
+  --env-2:#e7dcc8;
+  --ink:#2a2622;        /* 墨 */
+  --ink-2:#6d655b;
+  --gold:#b08d4f;       /* 香槟金 */
+  --gold-2:#d9bd7e;
+  --gold-3:#8a6a33;
+  --mt:#ffd100;         /* 美团黄，全套只出现一次 */
+  --serif-en:"Italiana","Cormorant Garamond",serif;
+  --italic:"Cormorant Garamond",serif;
+  --serif-zh:"Noto Serif SC","Songti SC","STSong",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#171512;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;font-family:var(--serif-zh);color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+
+/* ---------- 画布：手机尺寸 ---------- */
+.stage{position:relative;width:100vw;height:100vh;height:100dvh;max-width:430px;max-height:932px;overflow:hidden;background:var(--paper)}
+@media (min-width:600px){.stage{height:min(100dvh - 48px,880px);width:calc(min(100dvh - 48px,880px)*.46);border-radius:28px;box-shadow:0 40px 120px rgba(0,0,0,.55)}}
+
+/* 光影：一张真实拍摄质感的黄昏窗影底图（纱帘、窗格、树枝影子），轻微呼吸 */
+.light{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.light .photo{position:absolute;inset:-2%;background:url("assets/bg_dusk.jpg") center/cover no-repeat;filter:saturate(.86) brightness(1.03);animation:breathe 16s ease-in-out infinite alternate;transform-origin:70% 30%}
+@keyframes breathe{from{transform:scale(1) translate(0,0)}to{transform:scale(1.035) translate(-6px,3px)}}
+.light .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,247,241,.42) 0%,rgba(250,247,241,.12) 22%,rgba(250,247,241,.0) 55%,rgba(246,242,235,.35) 100%)}
+
+/* 拱形空间照片：回复完成后出现 */
+.arch{position:absolute;left:50%;top:calc(110px + env(safe-area-inset-top));width:60%;aspect-ratio:3/4.1;transform:translateX(-50%) translateY(14px);border-radius:999px 999px 0 0;overflow:hidden;z-index:13;opacity:0;transition:opacity 1.4s ease,transform 1.4s ease;box-shadow:0 30px 60px -30px rgba(80,55,25,.45)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.arch.show{opacity:1;transform:translateX(-50%)}
+.done .wp{font-family:var(--serif-zh);font-size:10.5px;letter-spacing:.4em;color:var(--gold);font-weight:500;padding-left:.4em}
+.done .sante{font-family:var(--serif-en);font-size:40px;color:var(--ink);margin:6px 0 4px}
+
+/* ---------- 页眉 ---------- */
+.head{position:absolute;top:0;left:0;right:0;padding:calc(22px + env(safe-area-inset-top)) 26px 0;z-index:20}
+.head .brand{font-family:var(--serif-zh);font-size:11px;letter-spacing:.32em;color:var(--ink);font-weight:500}
+.head .brand i{font-style:normal;color:var(--gold);margin:0 .5em;letter-spacing:0}
+.head .sub{font-family:var(--italic);font-style:italic;font-size:14px;color:var(--ink-2);margin-top:4px;letter-spacing:.02em}
+
+/* ---------- 每一屏的文字 ---------- */
+.copy{position:absolute;left:26px;right:26px;top:calc(104px + env(safe-area-inset-top));z-index:15;transition:opacity .6s ease,transform .6s ease}
+.copy.hide{opacity:0;transform:translateY(-8px);pointer-events:none}
+.kicker{font-family:var(--serif-zh);font-size:11px;letter-spacing:.4em;color:var(--gold);margin-bottom:14px;font-weight:500}
+.title{font-family:var(--serif-zh);font-weight:300;font-size:34px;line-height:1.32;letter-spacing:.06em;color:var(--ink)}
+.en{font-family:var(--italic);font-style:italic;font-size:17px;color:var(--ink-2);margin-top:12px;letter-spacing:.01em}
+
+.hint{position:absolute;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom));text-align:center;z-index:15;transition:opacity .5s}
+.hint .rule{display:block;width:44px;height:1px;background:var(--gold);margin:0 auto 14px;opacity:.7}
+.hint span{font-family:var(--serif-zh);font-size:13px;letter-spacing:.24em;color:var(--ink-2)}
+.hint em{display:block;font-family:var(--italic);font-style:italic;font-size:14px;color:var(--ink-2);opacity:.8;margin-top:4px;letter-spacing:.02em}
+.hint.hide{opacity:0;pointer-events:none}
+
+.foot{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;font-size:9.5px;letter-spacing:.12em;color:rgba(70,62,52,.55);z-index:15}
+
+/* ---------- 信封 ---------- */
+.env-wrap{position:absolute;left:50%;top:58%;width:300px;height:196px;transform:translate(-50%,-50%);z-index:10;perspective:1200px;transition:transform 1s cubic-bezier(.6,0,.3,1),opacity .8s}
+.env-wrap.away{transform:translate(-50%,40%) scale(.92);opacity:0}
+.env-back{position:absolute;inset:0;background:var(--env-2);border-radius:3px;box-shadow:0 26px 40px -18px rgba(70,55,35,.45),0 2px 4px rgba(70,55,35,.12);overflow:hidden}
+.env-back::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(45deg,transparent 0 9px,rgba(176,141,79,.55) 9px 10px),
+  repeating-linear-gradient(-45deg,transparent 0 9px,rgba(176,141,79,.55) 9px 10px),#ead9b3}
+.env-card{position:absolute;left:14px;right:14px;top:10px;height:176px;background:var(--card);border-radius:2px;box-shadow:0 1px 3px rgba(60,45,25,.15);display:flex;align-items:flex-start;justify-content:center;padding-top:30px;transition:transform 1.1s cubic-bezier(.5,0,.2,1) .35s}
+.env-card .mono{width:34px;height:34px}
+.env-wrap.open .env-card{transform:translateY(-118px)}
+.env-front{position:absolute;inset:0;pointer-events:none}
+.env-front svg{width:100%;height:100%;display:block}
+.flap{position:absolute;left:0;right:0;top:0;height:118px;transform-origin:50% 0;transform:rotateX(0deg);transition:transform .9s cubic-bezier(.6,0,.3,1);z-index:3}
+.flap svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px rgba(70,55,35,.14))}
+.env-wrap.open .flap{transform:rotateX(180deg);z-index:0}
+.seal{position:absolute;left:50%;top:118px;width:62px;height:62px;transform:translate(-50%,-50%);z-index:5;transition:opacity .4s .5s}
+.seal .half{position:absolute;inset:0;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.seal .l{clip-path:polygon(0 0,52% 0,46% 40%,55% 62%,47% 100%,0 100%)}
+.seal .r{clip-path:polygon(52% 0,100% 0,100% 100%,47% 100%,55% 62%,46% 40%)}
+.env-wrap.open .seal .l{transform:translate(-10px,6px) rotate(-14deg)}
+.env-wrap.open .seal .r{transform:translate(10px,8px) rotate(12deg)}
+.env-wrap.open .seal{opacity:0}
+.swipe{position:absolute;left:-30px;right:-30px;top:64px;height:110px;z-index:6;cursor:grab;touch-action:none}
+.trail{position:absolute;left:0;top:118px;height:1.5px;width:0;background:linear-gradient(90deg,rgba(217,189,126,0),var(--gold-2));z-index:7;pointer-events:none;box-shadow:0 0 8px rgba(217,189,126,.9);opacity:0;transition:opacity .3s}
+
+/* ---------- 请柬卡（可翻面） ---------- */
+.card-wrap{position:absolute;left:50%;top:55%;width:min(80vw,318px);aspect-ratio:2/3;transform:translate(-50%,-50%) translateY(30px) scale(.86);opacity:0;z-index:12;perspective:1400px;pointer-events:none;transition:transform 1.1s cubic-bezier(.4,0,.2,1),opacity .8s}
+.card-wrap.show{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.card-wrap.away{opacity:0;transform:translate(-50%,-50%) translateY(-40px) scale(.9);pointer-events:none}
+.card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1);cursor:grab;touch-action:none}
+.card.drag{transition:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(rgba(251,248,241,.62),rgba(251,248,241,.62)),url("assets/paper.jpg") center/360px,var(--card);border-radius:3px;box-shadow:0 30px 50px -22px rgba(60,45,25,.5),0 2px 6px rgba(60,45,25,.12);padding:12px}
+.face::after{content:"";position:absolute;inset:0;border-radius:3px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.0) 30%,rgba(255,255,255,.35) 48%,rgba(255,255,255,0) 62%);mix-blend-mode:soft-light}
+.face .frame{position:absolute;inset:12px;border:.6px solid rgba(190,160,105,.55);box-shadow:0 .6px 0 rgba(255,255,255,.7),inset 0 .6px 0 rgba(255,255,255,.6)}
+.face .in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 12px 20px}
+.back{transform:rotateY(180deg)}
+.f-mono{width:40px;height:40px;margin-bottom:12px}
+/* 联合标识：美团酒店官方标识，特种烫金单色版（VI 1.3 允许），与洲际以竖线区隔，间距 0.35X（VI 1.7）；屏显高度 35px 为 VI 最小值 */
+.lockup{display:flex;align-items:center;justify-content:center;height:35px;margin:4px -8px 8px}
+.mt-logo{height:35px;width:166px;flex:none;display:block}
+.lockup .bar{width:.75px;height:35px;background:linear-gradient(180deg,#c8a660,#9a763a);margin:0 12px}
+.lockup .ihg{font-family:var(--serif-zh);font-size:12px;letter-spacing:.06em;color:var(--gold-3);text-align:left;line-height:1.25;font-weight:500;white-space:nowrap}
+.lockup .ihg small{display:block;font-family:var(--italic);font-size:7.5px;letter-spacing:.04em;font-weight:500;color:var(--gold)}
+.mt-icon{display:inline-block;width:13px;height:13px;vertical-align:middle;margin-right:6px;transform:translateY(-1px)}
+.f-brand{font-size:9.5px;letter-spacing:.3em;color:var(--ink);font-weight:500}
+.f-brand i{font-style:normal;color:var(--gold);margin:0 .35em;letter-spacing:0}
+.f-req{font-size:11.5px;color:var(--ink-2);margin-top:16px;line-height:2;letter-spacing:.12em;font-weight:300}
+.f-req b{font-weight:500;color:var(--ink);letter-spacing:.2em}
+.f-title{font-family:var(--serif-zh);font-weight:300;font-size:30px;letter-spacing:.26em;margin:14px 0 0 .26em;color:var(--gold-3);
+  background:linear-gradient(180deg,#c8a660 0%,#9a763a 55%,#c9a964 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.f-en{font-family:var(--serif-en);font-size:15px;letter-spacing:.14em;color:var(--gold);margin-top:6px}
+.f-line{width:26px;height:1px;background:var(--gold);margin:16px 0 14px}
+.f-date{font-size:12.5px;letter-spacing:.22em;color:var(--ink);font-weight:400}
+.f-place{font-size:11px;letter-spacing:.2em;color:var(--ink-2);margin-top:8px;font-weight:300}
+.f-dress{margin-top:auto;font-family:var(--italic);font-style:italic;font-size:12px;color:var(--ink-2)}
+.f-dress span{font-family:var(--serif-zh);font-style:normal;font-size:10px;letter-spacing:.24em;display:block;margin-top:2px}
+
+.b-kicker{font-size:10px;letter-spacing:.4em;color:var(--gold);font-weight:500}
+.b-title{font-family:var(--serif-en);font-size:22px;letter-spacing:.06em;margin-top:6px;color:var(--ink)}
+.b-list{list-style:none;width:100%;margin-top:18px;text-align:left}
+.b-list li{display:grid;grid-template-columns:52px 1fr;gap:6px;padding:9px 0;border-bottom:.5px solid rgba(176,141,79,.35)}
+.b-list li:last-child{border-bottom:0}
+.b-list .t{font-family:var(--serif-en);font-size:14px;color:var(--gold-3);letter-spacing:.04em;padding-top:1px}
+.b-list .d{font-size:12px;letter-spacing:.1em;color:var(--ink);font-weight:400;line-height:1.5}
+.b-list .d small{display:block;font-size:10px;color:var(--ink-2);letter-spacing:.08em;font-weight:300}
+.b-note{margin-top:auto;font-size:9.5px;letter-spacing:.12em;color:var(--ink-2);line-height:1.8;font-weight:300}
+.b-note .mt{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--mt);vertical-align:middle;margin-right:6px;transform:translateY(-1px)}
+
+.next{position:absolute;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:16;font-family:var(--serif-zh);font-size:12.5px;letter-spacing:.3em;color:var(--ink);background:none;border:0;border-bottom:.75px solid var(--gold);padding:6px 2px 6px .3em;opacity:0;pointer-events:none;transition:opacity .5s;cursor:pointer}
+.next.show{opacity:1;pointer-events:auto}
+
+/* ---------- 倒酒回复 ---------- */
+.glass-wrap{position:absolute;left:50%;top:60%;width:120px;height:300px;transform:translate(-50%,-50%);z-index:12;opacity:0;pointer-events:none;transition:opacity .9s .2s;touch-action:none;cursor:pointer}
+.glass-wrap.show{opacity:1;pointer-events:auto}
+.glass-wrap svg{width:100%;height:100%;overflow:visible}
+.bubble{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold-2);opacity:0;pointer-events:none}
+.ring{position:absolute;left:50%;top:60%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;border:1px solid rgba(176,141,79,.35);z-index:11;opacity:0;transform:scale(.9);transition:opacity .4s,transform .4s;pointer-events:none}
+.glass-wrap.hold ~ .ring{opacity:1;transform:scale(1)}
+.done{position:absolute;left:26px;right:26px;bottom:calc(56px + env(safe-area-inset-bottom));text-align:center;z-index:16;opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s;pointer-events:none}
+.done.show{opacity:1;transform:none}
+.done .ok{font-size:15px;letter-spacing:.3em;color:var(--ink);font-weight:400;padding-left:.3em}
+.done .sm{font-size:11px;letter-spacing:.14em;color:var(--ink-2);margin-top:10px;line-height:1.9;font-weight:300}
+
+/* 进度点 */
+.dots{position:absolute;right:22px;top:calc(28px + env(safe-area-inset-top));display:flex;gap:6px;z-index:20}
+.dots i{width:5px;height:5px;border-radius:50%;border:.75px solid var(--gold);transition:background .4s}
+.dots i.on{background:var(--gold)}
+
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+
+/* ---------- 烫金：真实箔面纹理 + 压凹明暗边 + 随角度移动的反光 ---------- */
+.stage{--sheen:42%}
+.f-title,.f-en,.b-kicker,.b-list .t,.lockup .ihg,.f-line,.lockup .bar{
+  background-image:
+    linear-gradient(100deg,rgba(255,251,238,0) 43%,rgba(255,250,234,.6) 50%,rgba(255,251,238,0) 57%),
+    linear-gradient(180deg,#b39257 0%,#dcc79a 42%,#c9ab72 58%,#a3834a 100%),
+    url("assets/foil.jpg");
+  background-size:340% 100%,100% 100%,200px 200px;
+  background-position:var(--sheen) 0,0 0,center;
+  background-blend-mode:screen,multiply,normal;
+}
+.f-title,.f-en,.b-kicker,.b-list .t,.lockup .ihg{
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .6px 0 rgba(255,255,255,.9)) drop-shadow(0 -.4px 0 rgba(90,64,28,.3));
+}
+.lockup .ihg small{color:transparent;-webkit-text-fill-color:transparent}
+.f-line,.lockup .bar{box-shadow:0 .6px 0 rgba(255,255,255,.85)}
+.mt-logo{filter:drop-shadow(0 .6px 0 rgba(255,255,255,.9)) drop-shadow(0 -.4px 0 rgba(90,64,28,.3))}
+.f-title{font-weight:400}
+
+/* ---------- 卡面：换成选定的 A 版实拍烫金素材（细腻哑光），不再用代码模拟金色 ---------- */
+.face{background:#f3efe6 center/cover no-repeat!important;padding:0!important}
+.face.front{background-image:url("assets/card_front.jpg")!important}
+.face.back{background-image:url("assets/card_back.jpg")!important}
+.face::after,.face .frame{display:none!important}
+.face .in{opacity:0!important}
+.seal{width:68px!important;height:68px!important}
+.seal{filter:drop-shadow(0 1.5px 1.2px rgba(90,64,30,.28)) drop-shadow(0 4px 6px rgba(90,64,30,.12))}
+.seal .half,.seal .whole{width:100%;height:100%;display:block}
+.seal .whole{position:absolute;inset:0;z-index:2;transition:opacity .05s}
+.env-wrap.open .seal .whole{opacity:0}
+
+/* ---------- 第三屏：实拍注酒视频（GPT 关键帧 + MiniMax H3 首尾帧生成） ---------- */
+.pour{position:absolute;inset:0;z-index:11;opacity:0;pointer-events:none;transition:opacity 1.2s ease;background:#e9dcc6}
+.pour.show{opacity:1}
+.pour video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block}
+.pour .pveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,247,241,.5) 0%,rgba(250,247,241,.18) 26%,rgba(250,247,241,0) 42%,rgba(250,247,241,0) 80%,rgba(246,242,235,.4) 100%)}
+.glass-wrap{top:auto!important;bottom:15%;height:46%!important;width:200px!important;transform:translateX(-50%)!important}
+.glass-wrap svg,.ring{display:none!important}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="light"><div class="photo"></div><div class="veil"></div></div>
+  <!-- 第三屏实拍：黄昏窗边的香槟杯，按住时播放注酒视频 -->
+  <div class="pour" id="pour"><video id="pourV" src="assets/pour.mp4" poster="assets/pour_poster.jpg" muted playsinline webkit-playsinline preload="auto"></video><div class="pveil"></div></div>
+
+  <header class="head">
+    <div class="brand">美团黑钻会员<i>×</i>洲际酒店集团</div>
+    <div class="sub">A private soirée · Shanghai</div>
+  </header>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+  <!-- 第一屏：信封 -->
+  <section class="copy" id="copy1">
+    <div class="title">一封请柬，<br>亲手封缄。</div>
+    <div class="en">For the last night of the year.</div>
+  </section>
+
+  <div class="env-wrap" id="env">
+    <div class="env-back"></div>
+    <div class="env-card"><svg class="mono" viewBox="0 0 40 40" aria-hidden="true"><use href="#monogram"/></svg></div>
+    <div class="env-front">
+      <svg viewBox="0 0 300 196" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="ef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ebdd"/><stop offset="1" stop-color="#e9dfcc"/></linearGradient></defs>
+        <path d="M0 0 L150 112 L300 0 L300 196 L0 196 Z" fill="url(#ef)"/>
+        <path d="M0 196 L150 104 L300 196" fill="none" stroke="rgba(150,125,90,.28)" stroke-width="1"/>
+        <path d="M0 0 L150 112 L300 0" fill="none" stroke="rgba(150,125,90,.18)" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="flap"><svg viewBox="0 0 300 118" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H300 L156 114 Q150 118 144 114 Z" fill="#f4ede0"/></svg></div>
+    <div class="trail" id="trail"></div>
+    <div class="seal" id="seal" aria-hidden="true">
+      <img class="half l" src="assets/wax_seal.png" alt="">
+      <img class="half r" src="assets/wax_seal.png" alt="">
+      <img class="whole" src="assets/wax_seal.png" alt="">
+    </div>
+    <div class="swipe" id="swipe" role="button" tabindex="0" aria-label="划过火漆，打开请柬"></div>
+  </div>
+
+  <div class="hint" id="hint1"><span class="rule"></span><span>划过火漆　开启</span><em>Slide across the seal to open</em></div>
+
+  <!-- 第二屏：请柬 -->
+  <section class="copy hide" id="copy2">
+    <div class="kicker">请柬</div>
+    <div class="title" style="font-size:26px">正面是邀请，<br>背面是这一夜。</div>
+  </section>
+
+  <div class="card-wrap" id="cardWrap">
+    <div class="card" id="card" role="button" tabindex="0" aria-label="拖动或点按翻转请柬">
+      <div class="face front"><div class="frame"></div><div class="in">
+        <div class="lockup" aria-label="美团酒店 与 洲际酒店集团">
+          <svg class="mt-logo" width="166" height="35" viewBox="272.97 184.73 167.16 35.33" role="img" aria-label="美团酒店"><defs><mask id="knock" maskUnits="userSpaceOnUse" x="270" y="182" width="175" height="42"><rect x="270" y="182" width="175" height="42" fill="#fff"/><path fill="#000" d="M 284.566406 205.144531 C 285.710938 206.519531 287.832031 207.398438 290.132812 207.574219 L 289.339844 208.949219 C 287.21875 208.703125 284.773438 207.707031 283.410156 205.949219 C 282.152344 207.707031 279.75 208.773438 276.75 208.996094 L 277.214844 207.515625 C 279.253906 207.484375 281.359375 206.433594 282.269531 205.144531 L 276.9375 205.144531 L 276.9375 203.871094 L 282.621094 203.871094 L 282.621094 202.667969 L 277.261719 202.667969 L 277.261719 201.410156 L 282.621094 201.410156 L 282.621094 200.429688 L 277.261719 200.429688 L 277.261719 199.167969 L 282.621094 199.167969 L 282.621094 198.144531 L 276.9375 198.144531 L 276.9375 196.871094 L 279.238281 196.871094 L 279.105469 195.785156 L 280.703125 195.785156 C 280.757812 196.136719 280.804688 196.503906 280.863281 196.871094 L 285.972656 196.871094 C 286.046875 196.503906 286.089844 196.136719 286.121094 195.785156 L 287.746094 195.785156 C 287.714844 196.136719 287.671875 196.503906 287.613281 196.871094 L 289.914062 196.871094 L 289.914062 198.144531 L 284.1875 198.144531 L 284.1875 199.167969 L 289.546875 199.167969 L 289.546875 200.429688 L 284.1875 200.429688 L 284.1875 201.410156 L 289.546875 201.410156 L 289.546875 202.667969 L 284.1875 202.667969 L 284.1875 203.871094 L 289.914062 203.871094 L 289.914062 205.144531 Z M 284.566406 205.144531 "/><path fill="#000" d="M 294.085938 200.398438 L 294.085938 199.167969 L 299.195312 199.167969 L 299.195312 198.054688 L 300.703125 198.054688 L 300.703125 199.167969 L 302.136719 199.167969 L 302.136719 200.398438 L 300.703125 200.398438 L 300.703125 203.871094 C 300.703125 205.054688 300.558594 205.933594 300.234375 206.839844 L 298.59375 206.839844 C 299.09375 205.789062 299.195312 205.039062 299.195312 203.914062 L 299.195312 200.398438 L 297.816406 200.398438 C 297.613281 202.667969 296.734375 205.480469 295.8125 206.839844 L 294.144531 206.839844 C 295.035156 205.582031 296.0625 203.121094 296.308594 200.398438 Z M 302.8125 197.355469 L 293.308594 197.355469 L 293.308594 207.546875 L 302.8125 207.546875 Z M 304.347656 196.855469 L 304.347656 208.851562 L 292.589844 208.851562 C 292.0625 208.851562 291.769531 208.558594 291.769531 208.046875 L 291.769531 196.050781 L 303.515625 196.050781 C 304.039062 196.050781 304.347656 196.34375 304.347656 196.855469 "/></mask></defs><g fill="url(#foilP)"><path mask="url(#knock)" d="M 283.15625 184.730469 L 298.105469 184.730469 C 301.648438 184.730469 302.933594 185.097656 304.230469 185.792969 C 305.527344 186.484375 306.542969 187.5 307.234375 188.796875 C 307.929688 190.089844 308.296875 191.375 308.296875 194.921875 L 308.296875 209.871094 C 308.296875 213.414062 307.929688 214.699219 307.234375 215.992188 C 306.542969 217.289062 305.527344 218.304688 304.230469 219 C 302.933594 219.691406 301.648438 220.0625 298.105469 220.0625 L 283.15625 220.0625 C 279.613281 220.0625 278.328125 219.691406 277.03125 219 C 275.738281 218.304688 274.71875 217.289062 274.027344 215.992188 C 273.335938 214.699219 272.96875 213.414062 272.96875 209.871094 L 272.96875 194.921875 C 272.96875 191.375 273.335938 190.089844 274.027344 188.796875 C 274.71875 187.5 275.738281 186.484375 277.03125 185.792969 C 278.328125 185.097656 279.613281 184.730469 283.15625 184.730469 "/><path d="M 328.703125 209.523438 C 326.007812 213.101562 321.558594 215.132812 315.363281 215.621094 L 316.304688 212.660156 C 318.277344 212.640625 320.242188 212.164062 322.195312 211.222656 C 324.070312 210.324219 325.46875 209.230469 326.386719 207.941406 L 315.804688 207.941406 L 315.804688 205.390625 L 327.089844 205.390625 L 327.089844 202.957031 L 316.449219 202.957031 L 316.449219 200.4375 L 327.089844 200.4375 L 327.089844 198.445312 L 316.449219 198.445312 L 316.449219 195.921875 L 327.089844 195.921875 L 327.089844 193.960938 L 315.804688 193.960938 L 315.804688 191.410156 L 320.347656 191.410156 C 320.230469 190.433594 320.144531 189.710938 320.085938 189.242188 L 323.28125 189.242188 C 323.394531 189.964844 323.503906 190.6875 323.601562 191.410156 L 333.832031 191.410156 C 333.988281 190.433594 334.085938 189.710938 334.125 189.242188 L 337.378906 189.242188 C 337.320312 189.964844 337.230469 190.6875 337.113281 191.410156 L 341.6875 191.410156 L 341.6875 193.960938 L 330.226562 193.960938 L 330.226562 195.921875 L 341.042969 195.921875 L 341.042969 198.445312 L 330.226562 198.445312 L 330.226562 200.4375 L 341.042969 200.4375 L 341.042969 202.957031 L 330.226562 202.957031 L 330.226562 205.390625 L 341.6875 205.390625 L 341.6875 207.941406 L 331.046875 207.941406 C 332.160156 209.289062 333.722656 210.394531 335.738281 211.253906 C 337.691406 212.09375 339.832031 212.601562 342.15625 212.777344 L 340.574219 215.53125 C 338.285156 215.257812 336.117188 214.632812 334.066406 213.65625 C 331.777344 212.5625 329.992188 211.1875 328.703125 209.523438 "/><path d="M 354.527344 198.414062 L 350.070312 198.414062 L 350.070312 195.953125 L 360.269531 195.953125 L 360.269531 193.695312 L 363.257812 193.695312 L 363.257812 195.953125 L 366.074219 195.953125 L 366.074219 198.414062 L 363.257812 198.414062 L 363.257812 205.304688 C 363.257812 207.648438 362.964844 209.632812 362.378906 211.253906 L 359.097656 211.253906 C 359.585938 210.238281 359.910156 209.28125 360.066406 208.382812 C 360.203125 207.640625 360.269531 206.640625 360.269531 205.390625 L 360.269531 198.414062 L 357.546875 198.414062 C 357.328125 200.683594 356.839844 203.046875 356.078125 205.507812 C 355.296875 207.988281 354.449219 209.90625 353.53125 211.253906 L 350.1875 211.253906 C 351.203125 209.808594 352.09375 208.027344 352.855469 205.917969 C 353.734375 203.496094 354.292969 200.996094 354.527344 198.414062 M 348.515625 212.6875 L 367.453125 212.6875 L 367.453125 192.347656 L 348.515625 192.347656 Z M 345.46875 189.769531 L 368.945312 189.769531 C 369.960938 189.789062 370.480469 190.304688 370.5 191.320312 L 370.5 215.269531 L 347.019531 215.269531 C 346.003906 215.25 345.488281 214.730469 345.46875 213.714844 Z M 345.46875 189.769531 "/><path d="M 375.984375 202.9375 C 375.984375 201.835938 376.820312 200.910156 377.921875 200.910156 C 379.066406 200.910156 379.902344 201.835938 379.902344 202.9375 C 379.902344 204.125 379.066406 204.917969 377.921875 204.917969 C 376.6875 204.871094 375.984375 204.035156 375.984375 202.9375 "/><path d="M 407.035156 197.710938 L 404.457031 197.710938 L 404.457031 200.847656 C 404.457031 201.121094 404.574219 201.257812 404.808594 201.257812 L 407.035156 201.257812 Z M 401.964844 192.789062 L 399.648438 192.789062 L 399.648438 195.101562 L 401.964844 195.101562 Z M 407.035156 208.527344 L 395.078125 208.527344 L 395.078125 212.660156 L 407.035156 212.660156 Z M 397.273438 197.710938 L 395.078125 197.710938 L 395.078125 206.152344 L 407.035156 206.152344 L 407.035156 203.75 L 403.839844 203.75 C 403.214844 203.75 402.71875 203.59375 402.347656 203.28125 C 401.992188 202.988281 401.816406 202.566406 401.816406 202.019531 L 401.816406 197.710938 L 399.855469 197.710938 L 399.855469 198.355469 C 399.855469 199.746094 399.746094 200.898438 399.53125 201.816406 C 399.355469 202.558594 399.023438 203.4375 398.535156 204.453125 L 395.808594 204.453125 C 396.335938 203.4375 396.699219 202.539062 396.894531 201.757812 C 397.148438 200.800781 397.273438 199.667969 397.273438 198.355469 Z M 391.03125 190.148438 L 410.875 190.148438 L 410.875 192.789062 L 404.660156 192.789062 L 404.660156 195.105469 L 408.414062 195.105469 C 409.429688 195.125 409.945312 195.640625 409.964844 196.65625 L 409.964844 215.269531 L 393.757812 215.269531 C 392.742188 215.25 392.222656 214.730469 392.203125 213.714844 L 392.203125 195.105469 L 397.070312 195.105469 L 397.070312 192.789062 L 391.03125 192.789062 Z M 384.875 189.59375 L 388.1875 189.59375 C 389.222656 191.292969 390.125 193.140625 390.886719 195.132812 L 387.574219 195.132812 C 387.125 193.882812 386.222656 192.035156 384.875 189.59375 M 384.582031 215.238281 C 385.792969 211.488281 386.878906 207.199219 387.835938 202.371094 L 390.941406 202.371094 C 390.277344 206.691406 389.28125 210.980469 387.953125 215.238281 Z M 384.582031 195.863281 L 387.863281 195.863281 C 388.921875 197.742188 389.75 199.492188 390.355469 201.113281 L 387.074219 201.113281 C 386.488281 199.53125 385.65625 197.78125 384.582031 195.863281 "/><path d="M 435.847656 206.007812 L 423.742188 206.007812 L 423.742188 212.71875 L 435.847656 212.71875 Z M 420.664062 203.429688 L 427.40625 203.429688 L 427.40625 194.78125 L 430.570312 194.78125 L 430.570312 197.507812 L 440.066406 197.507812 L 440.066406 200.058594 L 430.570312 200.058594 L 430.570312 203.429688 L 437.34375 203.429688 C 438.359375 203.445312 438.878906 203.964844 438.894531 204.980469 L 438.894531 215.269531 L 422.21875 215.269531 C 421.203125 215.25 420.683594 214.730469 420.664062 213.714844 Z M 416.824219 215.621094 L 413.511719 215.621094 C 415.175781 212.652344 416.003906 208.734375 416.003906 203.867188 L 416.003906 191.203125 L 426.761719 191.203125 C 426.546875 190.425781 426.359375 189.769531 426.203125 189.242188 L 429.605469 189.242188 C 429.839844 190.101562 430.015625 190.757812 430.132812 191.203125 L 440.128906 191.203125 L 440.128906 193.8125 L 419.023438 193.8125 L 419.023438 203.867188 C 419.023438 209.066406 418.289062 212.984375 416.824219 215.621094 "/></g><g fill="url(#sheenG)" style="mix-blend-mode:screen"><path mask="url(#knock)" d="M 283.15625 184.730469 L 298.105469 184.730469 C 301.648438 184.730469 302.933594 185.097656 304.230469 185.792969 C 305.527344 186.484375 306.542969 187.5 307.234375 188.796875 C 307.929688 190.089844 308.296875 191.375 308.296875 194.921875 L 308.296875 209.871094 C 308.296875 213.414062 307.929688 214.699219 307.234375 215.992188 C 306.542969 217.289062 305.527344 218.304688 304.230469 219 C 302.933594 219.691406 301.648438 220.0625 298.105469 220.0625 L 283.15625 220.0625 C 279.613281 220.0625 278.328125 219.691406 277.03125 219 C 275.738281 218.304688 274.71875 217.289062 274.027344 215.992188 C 273.335938 214.699219 272.96875 213.414062 272.96875 209.871094 L 272.96875 194.921875 C 272.96875 191.375 273.335938 190.089844 274.027344 188.796875 C 274.71875 187.5 275.738281 186.484375 277.03125 185.792969 C 278.328125 185.097656 279.613281 184.730469 283.15625 184.730469 "/><path d="M 328.703125 209.523438 C 326.007812 213.101562 321.558594 215.132812 315.363281 215.621094 L 316.304688 212.660156 C 318.277344 212.640625 320.242188 212.164062 322.195312 211.222656 C 324.070312 210.324219 325.46875 209.230469 326.386719 207.941406 L 315.804688 207.941406 L 315.804688 205.390625 L 327.089844 205.390625 L 327.089844 202.957031 L 316.449219 202.957031 L 316.449219 200.4375 L 327.089844 200.4375 L 327.089844 198.445312 L 316.449219 198.445312 L 316.449219 195.921875 L 327.089844 195.921875 L 327.089844 193.960938 L 315.804688 193.960938 L 315.804688 191.410156 L 320.347656 191.410156 C 320.230469 190.433594 320.144531 189.710938 320.085938 189.242188 L 323.28125 189.242188 C 323.394531 189.964844 323.503906 190.6875 323.601562 191.410156 L 333.832031 191.410156 C 333.988281 190.433594 334.085938 189.710938 334.125 189.242188 L 337.378906 189.242188 C 337.320312 189.964844 337.230469 190.6875 337.113281 191.410156 L 341.6875 191.410156 L 341.6875 193.960938 L 330.226562 193.960938 L 330.226562 195.921875 L 341.042969 195.921875 L 341.042969 198.445312 L 330.226562 198.445312 L 330.226562 200.4375 L 341.042969 200.4375 L 341.042969 202.957031 L 330.226562 202.957031 L 330.226562 205.390625 L 341.6875 205.390625 L 341.6875 207.941406 L 331.046875 207.941406 C 332.160156 209.289062 333.722656 210.394531 335.738281 211.253906 C 337.691406 212.09375 339.832031 212.601562 342.15625 212.777344 L 340.574219 215.53125 C 338.285156 215.257812 336.117188 214.632812 334.066406 213.65625 C 331.777344 212.5625 329.992188 211.1875 328.703125 209.523438 "/><path d="M 354.527344 198.414062 L 350.070312 198.414062 L 350.070312 195.953125 L 360.269531 195.953125 L 360.269531 193.695312 L 363.257812 193.695312 L 363.257812 195.953125 L 366.074219 195.953125 L 366.074219 198.414062 L 363.257812 198.414062 L 363.257812 205.304688 C 363.257812 207.648438 362.964844 209.632812 362.378906 211.253906 L 359.097656 211.253906 C 359.585938 210.238281 359.910156 209.28125 360.066406 208.382812 C 360.203125 207.640625 360.269531 206.640625 360.269531 205.390625 L 360.269531 198.414062 L 357.546875 198.414062 C 357.328125 200.683594 356.839844 203.046875 356.078125 205.507812 C 355.296875 207.988281 354.449219 209.90625 353.53125 211.253906 L 350.1875 211.253906 C 351.203125 209.808594 352.09375 208.027344 352.855469 205.917969 C 353.734375 203.496094 354.292969 200.996094 354.527344 198.414062 M 348.515625 212.6875 L 367.453125 212.6875 L 367.453125 192.347656 L 348.515625 192.347656 Z M 345.46875 189.769531 L 368.945312 189.769531 C 369.960938 189.789062 370.480469 190.304688 370.5 191.320312 L 370.5 215.269531 L 347.019531 215.269531 C 346.003906 215.25 345.488281 214.730469 345.46875 213.714844 Z M 345.46875 189.769531 "/><path d="M 375.984375 202.9375 C 375.984375 201.835938 376.820312 200.910156 377.921875 200.910156 C 379.066406 200.910156 379.902344 201.835938 379.902344 202.9375 C 379.902344 204.125 379.066406 204.917969 377.921875 204.917969 C 376.6875 204.871094 375.984375 204.035156 375.984375 202.9375 "/><path d="M 407.035156 197.710938 L 404.457031 197.710938 L 404.457031 200.847656 C 404.457031 201.121094 404.574219 201.257812 404.808594 201.257812 L 407.035156 201.257812 Z M 401.964844 192.789062 L 399.648438 192.789062 L 399.648438 195.101562 L 401.964844 195.101562 Z M 407.035156 208.527344 L 395.078125 208.527344 L 395.078125 212.660156 L 407.035156 212.660156 Z M 397.273438 197.710938 L 395.078125 197.710938 L 395.078125 206.152344 L 407.035156 206.152344 L 407.035156 203.75 L 403.839844 203.75 C 403.214844 203.75 402.71875 203.59375 402.347656 203.28125 C 401.992188 202.988281 401.816406 202.566406 401.816406 202.019531 L 401.816406 197.710938 L 399.855469 197.710938 L 399.855469 198.355469 C 399.855469 199.746094 399.746094 200.898438 399.53125 201.816406 C 399.355469 202.558594 399.023438 203.4375 398.535156 204.453125 L 395.808594 204.453125 C 396.335938 203.4375 396.699219 202.539062 396.894531 201.757812 C 397.148438 200.800781 397.273438 199.667969 397.273438 198.355469 Z M 391.03125 190.148438 L 410.875 190.148438 L 410.875 192.789062 L 404.660156 192.789062 L 404.660156 195.105469 L 408.414062 195.105469 C 409.429688 195.125 409.945312 195.640625 409.964844 196.65625 L 409.964844 215.269531 L 393.757812 215.269531 C 392.742188 215.25 392.222656 214.730469 392.203125 213.714844 L 392.203125 195.105469 L 397.070312 195.105469 L 397.070312 192.789062 L 391.03125 192.789062 Z M 384.875 189.59375 L 388.1875 189.59375 C 389.222656 191.292969 390.125 193.140625 390.886719 195.132812 L 387.574219 195.132812 C 387.125 193.882812 386.222656 192.035156 384.875 189.59375 M 384.582031 215.238281 C 385.792969 211.488281 386.878906 207.199219 387.835938 202.371094 L 390.941406 202.371094 C 390.277344 206.691406 389.28125 210.980469 387.953125 215.238281 Z M 384.582031 195.863281 L 387.863281 195.863281 C 388.921875 197.742188 389.75 199.492188 390.355469 201.113281 L 387.074219 201.113281 C 386.488281 199.53125 385.65625 197.78125 384.582031 195.863281 "/><path d="M 435.847656 206.007812 L 423.742188 206.007812 L 423.742188 212.71875 L 435.847656 212.71875 Z M 420.664062 203.429688 L 427.40625 203.429688 L 427.40625 194.78125 L 430.570312 194.78125 L 430.570312 197.507812 L 440.066406 197.507812 L 440.066406 200.058594 L 430.570312 200.058594 L 430.570312 203.429688 L 437.34375 203.429688 C 438.359375 203.445312 438.878906 203.964844 438.894531 204.980469 L 438.894531 215.269531 L 422.21875 215.269531 C 421.203125 215.25 420.683594 214.730469 420.664062 213.714844 Z M 416.824219 215.621094 L 413.511719 215.621094 C 415.175781 212.652344 416.003906 208.734375 416.003906 203.867188 L 416.003906 191.203125 L 426.761719 191.203125 C 426.546875 190.425781 426.359375 189.769531 426.203125 189.242188 L 429.605469 189.242188 C 429.839844 190.101562 430.015625 190.757812 430.132812 191.203125 L 440.128906 191.203125 L 440.128906 193.8125 L 419.023438 193.8125 L 419.023438 203.867188 C 419.023438 209.066406 418.289062 212.984375 416.824219 215.621094 "/></g></svg>
+          <span class="bar"></span>
+          <div class="ihg">洲际酒店集团<small>IHG Hotels &amp; Resorts</small></div>
+        </div>
+        <div class="f-brand" style="color:var(--ink-2);font-weight:400">黑钻会员专属</div>
+        <div class="f-req">谨备薄酌，恭候<br><b id="guest">尊敬的黑钻会员</b><br>莅临</div>
+        <div class="f-title">黑钻私享会</div>
+        <div class="f-en">Le Réveillon</div>
+        <div class="f-line"></div>
+        <div class="f-date">2026.12.31　星期四　19:00</div>
+        <div class="f-place">上海 · 洲际酒店（场地待定）</div>
+        <div class="f-dress">Black tie, a touch of gold.<span>着装　正装</span></div>
+      </div></div>
+      <div class="face back"><div class="frame"></div><div class="in">
+        <div class="b-kicker">当晚流程</div>
+        <div class="b-title">The Evening</div>
+        <ul class="b-list">
+          <li><span class="t">18:30</span><span class="d">抵达 · 礼宾签到<small>专属通道，入住即升房</small></span></li>
+          <li><span class="t">19:30</span><span class="d">私享晚宴<small>主厨定制菜单，香槟配餐</small></span></li>
+          <li><span class="t">21:30</span><span class="d">现场演出<small>特邀嘉宾，待公布</small></span></li>
+          <li><span class="t">23:59</span><span class="d">跨年举杯<small>倒数进入 2027</small></span></li>
+          <li><span class="t">次日</span><span class="d">延迟退房<small>黑钻会员专属权益</small></span></li>
+        </ul>
+        <div class="b-note"><svg class="mt-icon" width="13" height="13" viewBox="272.97 184.73 35.33 35.33" aria-hidden="true"><path fill="#FFD100" d="M 283.15625 184.730469 L 298.105469 184.730469 C 301.648438 184.730469 302.933594 185.097656 304.230469 185.792969 C 305.527344 186.484375 306.542969 187.5 307.234375 188.796875 C 307.929688 190.089844 308.296875 191.375 308.296875 194.921875 L 308.296875 209.871094 C 308.296875 213.414062 307.929688 214.699219 307.234375 215.992188 C 306.542969 217.289062 305.527344 218.304688 304.230469 219 C 302.933594 219.691406 301.648438 220.0625 298.105469 220.0625 L 283.15625 220.0625 C 279.613281 220.0625 278.328125 219.691406 277.03125 219 C 275.738281 218.304688 274.71875 217.289062 274.027344 215.992188 C 273.335938 214.699219 272.96875 213.414062 272.96875 209.871094 L 272.96875 194.921875 C 272.96875 191.375 273.335938 190.089844 274.027344 188.796875 C 274.71875 187.5 275.738281 186.484375 277.03125 185.792969 C 278.328125 185.097656 279.613281 184.730469 283.15625 184.730469 "/><path fill="#040000" d="M 284.566406 205.144531 C 285.710938 206.519531 287.832031 207.398438 290.132812 207.574219 L 289.339844 208.949219 C 287.21875 208.703125 284.773438 207.707031 283.410156 205.949219 C 282.152344 207.707031 279.75 208.773438 276.75 208.996094 L 277.214844 207.515625 C 279.253906 207.484375 281.359375 206.433594 282.269531 205.144531 L 276.9375 205.144531 L 276.9375 203.871094 L 282.621094 203.871094 L 282.621094 202.667969 L 277.261719 202.667969 L 277.261719 201.410156 L 282.621094 201.410156 L 282.621094 200.429688 L 277.261719 200.429688 L 277.261719 199.167969 L 282.621094 199.167969 L 282.621094 198.144531 L 276.9375 198.144531 L 276.9375 196.871094 L 279.238281 196.871094 L 279.105469 195.785156 L 280.703125 195.785156 C 280.757812 196.136719 280.804688 196.503906 280.863281 196.871094 L 285.972656 196.871094 C 286.046875 196.503906 286.089844 196.136719 286.121094 195.785156 L 287.746094 195.785156 C 287.714844 196.136719 287.671875 196.503906 287.613281 196.871094 L 289.914062 196.871094 L 289.914062 198.144531 L 284.1875 198.144531 L 284.1875 199.167969 L 289.546875 199.167969 L 289.546875 200.429688 L 284.1875 200.429688 L 284.1875 201.410156 L 289.546875 201.410156 L 289.546875 202.667969 L 284.1875 202.667969 L 284.1875 203.871094 L 289.914062 203.871094 L 289.914062 205.144531 Z M 284.566406 205.144531 "/><path fill="#040000" d="M 294.085938 200.398438 L 294.085938 199.167969 L 299.195312 199.167969 L 299.195312 198.054688 L 300.703125 198.054688 L 300.703125 199.167969 L 302.136719 199.167969 L 302.136719 200.398438 L 300.703125 200.398438 L 300.703125 203.871094 C 300.703125 205.054688 300.558594 205.933594 300.234375 206.839844 L 298.59375 206.839844 C 299.09375 205.789062 299.195312 205.039062 299.195312 203.914062 L 299.195312 200.398438 L 297.816406 200.398438 C 297.613281 202.667969 296.734375 205.480469 295.8125 206.839844 L 294.144531 206.839844 C 295.035156 205.582031 296.0625 203.121094 296.308594 200.398438 Z M 302.8125 197.355469 L 293.308594 197.355469 L 293.308594 207.546875 L 302.8125 207.546875 Z M 304.347656 196.855469 L 304.347656 208.851562 L 292.589844 208.851562 C 292.0625 208.851562 291.769531 208.558594 291.769531 208.046875 L 291.769531 196.050781 L 303.515625 196.050781 C 304.039062 196.050781 304.347656 196.34375 304.347656 196.855469 "/></svg>凭美团 App 电子请柬入场 · 每位会员可携一位同行</div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hint hide" id="hint2"><span class="rule"></span><span>拖动卡片　翻到背面</span><em>Drag the card to turn it over</em></div>
+  <button class="next" id="toRsvp">举杯回复</button>
+
+  <!-- 第三屏：倒酒回复 -->
+  <section class="copy hide" id="copy3">
+    <div class="kicker">敬候回复</div>
+    <div class="title">举杯，<br>即是应允。</div>
+    <div class="en">Raise a glass to say yes.</div>
+  </section>
+
+  <div class="glass-wrap" id="glass" role="button" tabindex="0" aria-label="按住酒杯倒满香槟，确认出席">
+    <svg viewBox="0 0 120 300" aria-hidden="true">
+      <defs>
+        <clipPath id="bowl"><path d="M28 40 L92 40 L88 150 Q84 182 60 186 Q36 182 32 150 Z"/></clipPath>
+        <linearGradient id="wine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2c77f"/><stop offset=".5" stop-color="#f3dea0"/><stop offset="1" stop-color="#d6b76a"/></linearGradient>
+      </defs>
+      <g clip-path="url(#bowl)">
+        <rect id="fill" x="20" y="186" width="80" height="150" fill="url(#wine)"/>
+        <rect id="foam" x="20" y="182" width="80" height="5" fill="#fbf1d2" opacity=".9"/>
+      </g>
+      <path d="M28 40 L92 40 L88 150 Q84 182 60 186 Q36 182 32 150 Z" fill="rgba(255,255,255,.18)" stroke="#b08d4f" stroke-width="1.3"/>
+      <ellipse cx="60" cy="40" rx="32" ry="4" fill="none" stroke="#b08d4f" stroke-width="1.1"/>
+      <path d="M38 52 Q36 110 42 160" stroke="rgba(255,255,255,.75)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M60 186 L60 270" stroke="#b08d4f" stroke-width="1.4"/>
+      <ellipse cx="60" cy="274" rx="26" ry="5" fill="rgba(255,255,255,.3)" stroke="#b08d4f" stroke-width="1.2"/>
+    </svg>
+  </div>
+  <div class="ring" id="ring"></div>
+  <div class="hint hide" id="hint3"><span class="rule"></span><span>按住酒杯　斟满即应允</span><em>Hold to pour</em></div>
+  <div class="arch" id="arch"><img src="assets/arch_hall.jpg" alt="拱廊长桌，黄昏烛光"></div>
+  <div class="done" id="done">
+    <div class="wp">敬候光临</div>
+    <div class="sante">Santé.</div>
+    <div class="ok">已为您留座</div>
+    <div class="sm">请柬已存入美团 App「我的 · 黑钻权益」<br>当晚凭此入场　·　12 月 31 日见</div>
+  </div>
+
+  <div class="foot">样张 · 活动信息为假设，待客户确认</div>
+
+  <!-- 共用图形 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- 钻石切面徽记：黑钻的“钻” -->
+      <linearGradient id="toneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b39257"/><stop offset=".42" stop-color="#dcc79a"/><stop offset=".58" stop-color="#c9ab72"/><stop offset="1" stop-color="#a3834a"/></linearGradient>
+      <pattern id="foilP" patternUnits="userSpaceOnUse" x="272.97" y="184.73" width="167.16" height="35.33">
+        <image href="assets/foil.jpg" x="0" y="-60" width="167.16" height="167.16" preserveAspectRatio="xMidYMid slice"/>
+        <rect width="167.16" height="35.33" fill="url(#toneG)" style="mix-blend-mode:multiply"/>
+      </pattern>
+      <linearGradient id="sheenG" gradientUnits="userSpaceOnUse" x1="250" y1="184" x2="330" y2="220">
+        <stop offset="0" stop-color="#fffaea" stop-opacity="0"/><stop offset=".5" stop-color="#fffaea" stop-opacity=".6"/><stop offset="1" stop-color="#fffaea" stop-opacity="0"/>
+      </linearGradient>
+      <symbol id="monogram" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="18.5" fill="none" stroke="#b08d4f" stroke-width=".8"/>
+        <g fill="none" stroke="#b08d4f" stroke-width=".9" stroke-linejoin="round">
+          <path d="M12 16 L16 11.5 H24 L28 16 L20 29 Z"/>
+          <path d="M12 16 H28 M16 11.5 L18 16 L20 29 M24 11.5 L22 16 L20 29 M18 16 L20 11.5 L22 16"/>
+        </g>
+      </symbol>
+      <radialGradient id="waxg" cx=".38" cy=".32" r=".75">
+        <stop offset="0" stop-color="#f1d58e"/><stop offset=".45" stop-color="#c79c48"/><stop offset=".85" stop-color="#8f6a2a"/><stop offset="1" stop-color="#6e501d"/>
+      </radialGradient>
+      <symbol id="wax" viewBox="0 0 62 62">
+        <path d="M31 2 C38 3 41 1 46 5 C51 9 55 9 57 15 C60 21 61 24 59 31 C58 37 61 40 57 46 C53 51 52 55 46 57 C40 60 37 61 31 59 C25 58 22 61 16 57 C11 53 7 52 5 46 C2 40 1 37 3 31 C4 25 1 22 5 16 C9 11 10 7 16 5 C22 2 25 3 31 2 Z" fill="url(#waxg)"/>
+        <circle cx="31" cy="31" r="18" fill="none" stroke="#7b5a22" stroke-width="1.6" opacity=".55"/>
+        <circle cx="31" cy="31" r="18" fill="none" stroke="#f6dfa0" stroke-width=".7" opacity=".7" transform="translate(-.6 -.6)"/>
+        <g transform="translate(11 11)" fill="none" stroke-linejoin="round">
+          <g stroke="#6e501d" stroke-width="1.5" opacity=".6" transform="translate(.6 .7)">
+            <path d="M12 16 L16 11.5 H24 L28 16 L20 29 Z M12 16 H28 M18 16 L20 29 M22 16 L20 29"/>
+          </g>
+          <g stroke="#f6e1a6" stroke-width="1.1">
+            <path d="M12 16 L16 11.5 H24 L28 16 L20 29 Z M12 16 H28 M18 16 L20 29 M22 16 L20 29"/>
+          </g>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+</main>
+
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  const env=$('env'),swipe=$('swipe'),trail=$('trail');
+  const dots=[...document.querySelectorAll('.dots i')];
+  const setDot=n=>dots.forEach((d,i)=>d.classList.toggle('on',i<=n));
+
+  // 个性化：?name=王先生
+  const q=new URLSearchParams(location.search).get('name');
+  if(q) $('guest').textContent=q;
+
+  /* ---- 1. 划开火漆 ---- */
+  let sx=null,opened=false;
+  const envRect=()=>env.getBoundingClientRect();
+  swipe.addEventListener('pointerdown',e=>{if(opened)return;sx=e.clientX;swipe.setPointerCapture(e.pointerId);trail.style.opacity=1;trail.style.left=(e.clientX-envRect().left)+'px';trail.style.width='0px'});
+  swipe.addEventListener('pointermove',e=>{if(sx===null)return;const r=envRect();const a=Math.min(sx,e.clientX)-r.left,b=Math.max(sx,e.clientX)-r.left;trail.style.left=a+'px';trail.style.width=(b-a)+'px';if(b-a>150)openEnv()});
+  const end=()=>{sx=null;if(!opened){trail.style.opacity=0}};
+  swipe.addEventListener('pointerup',end);swipe.addEventListener('pointercancel',end);
+  swipe.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openEnv()});
+  $('hint1').addEventListener('click',openEnv);
+
+  function openEnv(){
+    if(opened)return;opened=true;sx=null;
+    navigator.vibrate&&navigator.vibrate(12);
+    env.classList.add('open');trail.style.opacity=0;
+    $('hint1').classList.add('hide');
+    setTimeout(()=>{$('copy1').classList.add('hide');},900);
+    setTimeout(()=>{env.classList.add('away');$('cardWrap').classList.add('show');$('copy2').classList.remove('hide');$('hint2').classList.remove('hide');setDot(1)},1900);
+  }
+
+  /* ---- 2. 拖动翻卡 ---- */
+  const card=$('card');let rot=0,dx0=null,base=0,moved=false,flippedOnce=false;
+  const apply=r=>card.style.transform=`rotateY(${r}deg)`;
+  card.addEventListener('pointerdown',e=>{dx0=e.clientX;base=rot;moved=false;card.classList.add('drag');card.setPointerCapture(e.pointerId)});
+  card.addEventListener('pointermove',e=>{if(dx0===null)return;const d=e.clientX-dx0;if(Math.abs(d)>4)moved=true;apply(base+d*.75)});
+  const release=e=>{if(dx0===null)return;card.classList.remove('drag');const d=e.clientX-dx0;dx0=null;
+    let r=base+d*.75; if(!moved) r=base+180; rot=Math.round(r/180)*180; apply(rot);
+    if(Math.abs(rot/180)%2===1&&!flippedOnce){flippedOnce=true;setTimeout(()=>{$('toRsvp').classList.add('show');$('hint2').classList.add('hide')},500)}};
+  card.addEventListener('pointerup',release);card.addEventListener('pointercancel',release);
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){rot+=180;apply(rot);if(!flippedOnce){flippedOnce=true;$('toRsvp').classList.add('show');$('hint2').classList.add('hide')}}});
+
+
+  /* ---- 烫金反光：随翻卡角度、手机倾斜和时间缓慢移动 ---- */
+  (()=>{
+    const stage=$('stage'),sg=document.getElementById('sheenG');let tilt=0,t0=performance.now();
+    window.addEventListener('deviceorientation',e=>{if(e.gamma!=null)tilt=Math.max(-30,Math.min(30,e.gamma))/30});
+    function loop(t){
+      const m=(card.style.transform.match(/rotateY\((-?[\d.]+)deg\)/)||[0,0])[1]*1;
+      const idle=Math.sin((t-t0)/2600)*.5;
+      let v=.5+idle*.55+tilt*.45+Math.sin(m*Math.PI/180)*.5; v=Math.max(-.1,Math.min(1.1,v));
+      stage.style.setProperty('--sheen',(v*100).toFixed(1)+'%');
+      if(sg) sg.setAttribute('gradientTransform',`translate(${(v*200-40).toFixed(1)} 0)`);
+      requestAnimationFrame(loop)}
+    requestAnimationFrame(loop);
+  })();
+  $('toRsvp').addEventListener('click',()=>{
+    $('cardWrap').classList.remove('show');$('cardWrap').classList.add('away');$('toRsvp').classList.remove('show');
+    $('copy2').classList.add('hide');
+    $('pour').classList.add('show');
+    setTimeout(()=>{$('copy3').classList.remove('hide');$('glass').classList.add('show');$('hint3').classList.remove('hide');setDot(2)},700);
+  });
+
+  /* ---- 3. 按住倒酒：实拍视频，按住播放、松手停住，斟满即应允 ---- */
+  const glass=$('glass'),pv=$('pourV');
+  let holding=false,done=false,soundTried=false;
+  const start=e=>{if(done)return;e&&e.preventDefault();holding=true;glass.classList.add('hold');
+    if(!soundTried){soundTried=true;pv.muted=false}
+    const pr=pv.play();if(pr&&pr.catch)pr.catch(()=>{pv.muted=true;pv.play().catch(()=>{})})};
+  const stop=()=>{holding=false;glass.classList.remove('hold');if(!done)pv.pause()};
+  glass.addEventListener('pointerdown',start);glass.addEventListener('pointerup',stop);glass.addEventListener('pointerleave',stop);glass.addEventListener('pointercancel',stop);
+  glass.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){pv.currentTime=Math.max(0,(pv.duration||6)-.05);finish()}});
+  glass.addEventListener('contextmenu',e=>e.preventDefault());
+  pv.addEventListener('timeupdate',()=>{if(pv.duration&&pv.currentTime>=pv.duration-.25)finish()});
+  pv.addEventListener('ended',finish);
+  function finish(){if(done)return;done=true;holding=false;glass.classList.remove('hold');navigator.vibrate&&navigator.vibrate([10,40,10]);
+    $('hint3').classList.add('hide');
+    setTimeout(()=>{$('glass').classList.remove('show');$('copy3').classList.add('hide')},900);
+    setTimeout(()=>{$('pour').classList.remove('show');$('arch').classList.add('show');$('done').classList.add('show')},2200)}
+})();
+</script>
+</body>
+</html>
