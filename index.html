@@ -5,10 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#ece5d8">
 <title>黑钻私享会 · 请柬</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/bg_dusk.webp" as="image">
+<link rel="preload" href="assets/wax_seal.webp" as="image">
+<link rel="preload" href="assets/fonts/NotoSerifSC.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Italiana';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/Italiana-400.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/CormorantGaramond.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/CormorantGaramond-400i.woff2) format('woff2')}
+@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:300 500;font-display:swap;src:url(assets/fonts/NotoSerifSC.woff2) format('woff2')}
+
 :root{
   --paper:#efe9df;      /* 墙面暖象牙 */
   --paper-2:#e2d9c8;
@@ -35,7 +40,7 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--se
 
 /* 光影：一张真实拍摄质感的黄昏窗影底图（纱帘、窗格、树枝影子），轻微呼吸 */
 .light{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.light .photo{position:absolute;inset:-2%;background:url("assets/bg_dusk.jpg") center/cover no-repeat;filter:saturate(.86) brightness(1.03);animation:breathe 16s ease-in-out infinite alternate;transform-origin:70% 30%}
+.light .photo{position:absolute;inset:-2%;background:url("assets/bg_dusk.webp") center/cover no-repeat;filter:saturate(.86) brightness(1.03);animation:breathe 16s ease-in-out infinite alternate;transform-origin:70% 30%}
 @keyframes breathe{from{transform:scale(1) translate(0,0)}to{transform:scale(1.035) translate(-6px,3px)}}
 .light .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,247,241,.42) 0%,rgba(250,247,241,.12) 22%,rgba(250,247,241,.0) 55%,rgba(246,242,235,.35) 100%)}
 
@@ -98,7 +103,7 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--se
 .card-wrap.away{opacity:0;transform:translate(-50%,-50%) translateY(-40px) scale(.9);pointer-events:none}
 .card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1);cursor:grab;touch-action:none}
 .card.drag{transition:none}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(rgba(251,248,241,.62),rgba(251,248,241,.62)),url("assets/paper.jpg") center/360px,var(--card);border-radius:3px;box-shadow:0 30px 50px -22px rgba(60,45,25,.5),0 2px 6px rgba(60,45,25,.12);padding:12px}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(rgba(251,248,241,.62),rgba(251,248,241,.62)),var(--card);border-radius:3px;box-shadow:0 30px 50px -22px rgba(60,45,25,.5),0 2px 6px rgba(60,45,25,.12);padding:12px}
 .face::after{content:"";position:absolute;inset:0;border-radius:3px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.0) 30%,rgba(255,255,255,.35) 48%,rgba(255,255,255,0) 62%);mix-blend-mode:soft-light}
 .face .frame{position:absolute;inset:12px;border:.6px solid rgba(190,160,105,.55);box-shadow:0 .6px 0 rgba(255,255,255,.7),inset 0 .6px 0 rgba(255,255,255,.6)}
 .face .in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 12px 20px}
@@ -163,8 +168,8 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--se
   background-image:
     linear-gradient(100deg,rgba(255,251,238,0) 43%,rgba(255,250,234,.6) 50%,rgba(255,251,238,0) 57%),
     linear-gradient(180deg,#b39257 0%,#dcc79a 42%,#c9ab72 58%,#a3834a 100%),
-    url("assets/foil.jpg");
-  background-size:340% 100%,100% 100%,200px 200px;
+    none;
+  background-size:340% 100%,100% 100%,auto;
   background-position:var(--sheen) 0,0 0,center;
   background-blend-mode:screen,multiply,normal;
 }
@@ -179,8 +184,8 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--se
 
 /* ---------- 卡面：换成选定的 A 版实拍烫金素材（细腻哑光），不再用代码模拟金色 ---------- */
 .face{background:#f3efe6 center/cover no-repeat!important;padding:0!important}
-.face.front{background-image:url("assets/card_front.jpg")!important}
-.face.back{background-image:url("assets/card_back.jpg")!important}
+.face.front{background-image:url("assets/card_front.webp")!important}
+.face.back{background-image:url("assets/card_back.webp")!important}
 .face::after,.face .frame{display:none!important}
 .face .in{opacity:0!important}
 .seal{width:68px!important;height:68px!important}
@@ -202,7 +207,7 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--se
 <main class="stage" id="stage">
   <div class="light"><div class="photo"></div><div class="veil"></div></div>
   <!-- 第三屏实拍：黄昏窗边的香槟杯，按住时播放注酒视频 -->
-  <div class="pour" id="pour"><video id="pourV" src="assets/pour.mp4" poster="assets/pour_poster.jpg" muted playsinline webkit-playsinline preload="auto"></video><div class="pveil"></div></div>
+  <div class="pour" id="pour"><video id="pourV" src="assets/pour_m.mp4" poster="assets/pour_poster.webp" muted playsinline webkit-playsinline preload="none"></video><div class="pveil"></div></div>
 
   <header class="head">
     <div class="brand">美团黑钻会员<i>×</i>洲际酒店集团</div>
@@ -230,9 +235,9 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--se
     <div class="flap"><svg viewBox="0 0 300 118" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H300 L156 114 Q150 118 144 114 Z" fill="#f4ede0"/></svg></div>
     <div class="trail" id="trail"></div>
     <div class="seal" id="seal" aria-hidden="true">
-      <img class="half l" src="assets/wax_seal.png" alt="">
-      <img class="half r" src="assets/wax_seal.png" alt="">
-      <img class="whole" src="assets/wax_seal.png" alt="">
+      <img class="half l" src="assets/wax_seal.webp" alt="">
+      <img class="half r" src="assets/wax_seal.webp" alt="">
+      <img class="whole" src="assets/wax_seal.webp" alt="">
     </div>
     <div class="swipe" id="swipe" role="button" tabindex="0" aria-label="划过火漆，打开请柬"></div>
   </div>
@@ -306,7 +311,7 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--se
   </div>
   <div class="ring" id="ring"></div>
   <div class="hint hide" id="hint3"><span class="rule"></span><span>按住酒杯　斟满即应允</span><em>Hold to pour</em></div>
-  <div class="arch" id="arch"><img src="assets/arch_hall.jpg" alt="拱廊长桌，黄昏烛光"></div>
+  <div class="arch" id="arch"><img src="assets/arch_hall.webp" alt="拱廊长桌，黄昏烛光"></div>
   <div class="done" id="done">
     <div class="wp">敬候光临</div>
     <div class="sante">Santé.</div>
@@ -322,7 +327,7 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--se
       <!-- 钻石切面徽记：黑钻的“钻” -->
       <linearGradient id="toneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b39257"/><stop offset=".42" stop-color="#dcc79a"/><stop offset=".58" stop-color="#c9ab72"/><stop offset="1" stop-color="#a3834a"/></linearGradient>
       <pattern id="foilP" patternUnits="userSpaceOnUse" x="272.97" y="184.73" width="167.16" height="35.33">
-        <image href="assets/foil.jpg" x="0" y="-60" width="167.16" height="167.16" preserveAspectRatio="xMidYMid slice"/>
+        
         <rect width="167.16" height="35.33" fill="url(#toneG)" style="mix-blend-mode:multiply"/>
       </pattern>
       <linearGradient id="sheenG" gradientUnits="userSpaceOnUse" x1="250" y1="184" x2="330" y2="220">
@@ -434,6 +439,12 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--se
     setTimeout(()=>{$('glass').classList.remove('show');$('copy3').classList.add('hide')},900);
     setTimeout(()=>{$('pour').classList.remove('show');$('arch').classList.add('show');$('done').classList.add('show')},2200)}
 })();
+</script>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){
+  ['assets/card_front.webp','assets/card_back.webp','assets/arch_hall.webp','assets/pour_poster.webp'].forEach(function(u){var i=new Image();i.src=u});
+  var v=document.getElementById('pourV');if(v){v.preload='auto';v.load()}
+},600)});
 </script>
 </body>
 </html>
