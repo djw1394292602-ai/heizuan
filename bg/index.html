@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>背景方案对比</title>
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--ink:#2b2621;--mute:#8a7f72;--line:#e6dfd4;--gold:#b08d57}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a17;--card:#26231f;--ink:#efe9df;--mute:#a69b8c;--line:#3a352e}}
+:root[data-theme="dark"]{--bg:#1c1a17;--card:#26231f;--ink:#efe9df;--mute:#a69b8c;--line:#3a352e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Noto Serif SC",serif}
+header{padding:28px 16px 8px;max-width:1500px;margin:auto}
+h1{font-weight:400;font-size:22px;letter-spacing:.08em;margin:0 0 6px}
+header p{color:var(--mute);font-size:13px;margin:0}
+.tabs{display:flex;gap:8px;margin-top:16px}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer}
+.tabs button.on{border-color:var(--gold);color:var(--gold)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;padding:16px;max-width:1500px;margin:auto}
+@media (max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.sec{font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--mute);max-width:1500px;margin:18px auto 0;padding:0 16px}
+.ref{opacity:.75;border-style:dashed}
+.col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.col img{width:100%;display:block;border-radius:8px;aspect-ratio:9/18;object-fit:cover}
+.raw .col img{aspect-ratio:9/16}
+.n{font-size:12px;color:var(--gold);letter-spacing:.2em;margin:12px 2px 2px}
+.t{font-size:16px;margin:2px}
+.d{font-size:12px;color:var(--mute);margin:4px 2px 2px;line-height:1.6}
+</style></head><body>
+<header><h1>首屏背景方案</h1><p>请柬首屏背景，去掉树枝影子，只留有秩序的窗光，方向是优雅、轻奢、通透。信封和文字位置与线上 H5 一致。</p>
+<div class="tabs"><button class="on" data-v="m">放进首屏看</button><button data-v="b">只看背景</button></div></header>
+<main class="board" id="board">
+<div class="col"><img data-m="img/m2.webp" data-b="img/b2.webp" src="img/m2.webp" alt="方案2"><div class="n">02</div><div class="t">纱帘光带</div><div class="d">竖向柔光带加淡淡拱形，最安静。</div></div>
+<div class="col"><img data-m="img/m3.webp" data-b="img/b3.webp" src="img/m3.webp" alt="方案3"><div class="n">03</div><div class="t">逆光纱帘</div><div class="d">满屏亚麻纱帘透光，柔和温暖。</div></div>
+<div class="col"><img data-m="img/m4.webp" data-b="img/b4.webp" src="img/m4.webp" alt="方案4"><div class="n">04</div><div class="t">拱窗光影</div><div class="d">白墙上一扇完整拱窗影。</div></div>
+<div class="col"><img data-m="img/m6.webp" data-b="img/b6.webp" src="img/m6.webp" alt="方案6"><div class="n">06</div><div class="t">拱窗光束</div><div class="d">拱窗透进可见光束，最有仪式感。</div></div>
+<div class="col"><img data-m="img/m8.webp" data-b="img/b8.webp" src="img/m8.webp" alt="方案8"><div class="n">08</div><div class="t">逆光纱帘厅</div><div class="d">整面纱帘被夕阳照透，最通透。</div></div>
+</main>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+const v=b.dataset.v;document.querySelectorAll('.board').forEach(x=>x.classList.toggle('raw',v==='b'));
+document.querySelectorAll('.col img').forEach(i=>i.src=i.dataset[v]);});
+</script>
+</body></html>
